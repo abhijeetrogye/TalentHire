@@ -24,6 +24,7 @@ const Navbar = () => {
             <Link to="/student/dashboard" className="text-muted-foreground hover:text-foreground transition-colors">Dashboard</Link>
             <Link to="/student/jobs" className="text-muted-foreground hover:text-foreground transition-colors">Browse Jobs</Link>
             <Link to="/student/applications" className="text-muted-foreground hover:text-foreground transition-colors">Applications</Link>
+            <Link to="/chat" className="text-muted-foreground hover:text-foreground transition-colors">Messages</Link>
             <Link to="/student/profile" className="text-muted-foreground hover:text-foreground transition-colors">Profile</Link>
           </>
         );
@@ -34,6 +35,7 @@ const Navbar = () => {
             <Link to="/company/post-job" className="text-muted-foreground hover:text-foreground transition-colors">Post Job</Link>
             <Link to="/company/applicants" className="text-muted-foreground hover:text-foreground transition-colors">Applicants</Link>
             <Link to="/company/interviews" className="text-muted-foreground hover:text-foreground transition-colors">Interviews</Link>
+            <Link to="/chat" className="text-muted-foreground hover:text-foreground transition-colors">Messages</Link>
           </>
         );
       case "admin":
