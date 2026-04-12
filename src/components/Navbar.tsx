@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { useNotifications } from "@/context/NotificationContext";
 import { Button } from "@/components/ui/button";
-import { Briefcase, LogOut, Menu, X, User, LayoutDashboard } from "lucide-react";
+import { Briefcase, LogOut, Menu, X, User, Bell } from "lucide-react";
 import { useState } from "react";
 
 const Navbar = () => {
@@ -32,6 +33,7 @@ const Navbar = () => {
             <Link to="/company/dashboard" className="text-muted-foreground hover:text-foreground transition-colors">Dashboard</Link>
             <Link to="/company/post-job" className="text-muted-foreground hover:text-foreground transition-colors">Post Job</Link>
             <Link to="/company/applicants" className="text-muted-foreground hover:text-foreground transition-colors">Applicants</Link>
+            <Link to="/company/interviews" className="text-muted-foreground hover:text-foreground transition-colors">Interviews</Link>
           </>
         );
       case "admin":
@@ -56,6 +58,7 @@ const Navbar = () => {
             <>
               {roleLinks()}
               <div className="flex items-center gap-3 ml-4 pl-4 border-l">
+                <NotificationBell />
                 <span className="text-xs text-muted-foreground flex items-center gap-1">
                   <User className="h-3.5 w-3.5" />
                   {user?.name}
@@ -87,6 +90,9 @@ const Navbar = () => {
           {isAuthenticated ? (
             <>
               {roleLinks()}
+              <Link to="/notifications" className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2">
+                <Bell className="h-4 w-4" /> Notifications
+              </Link>
               <Button variant="ghost" size="sm" onClick={handleLogout} className="justify-start">
                 <LogOut className="h-4 w-4 mr-1" /> Logout
               </Button>
@@ -100,6 +106,22 @@ const Navbar = () => {
         </div>
       )}
     </nav>
+  );
+};
+
+const NotificationBell = () => {
+  const { unreadCount } = useNotifications();
+  const navigate = useNavigate();
+
+  return (
+    <button onClick={() => navigate("/notifications")} className="relative p-1.5 rounded-md hover:bg-muted transition-colors">
+      <Bell className="h-4.5 w-4.5 text-muted-foreground" />
+      {unreadCount > 0 && (
+        <span className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center">
+          {unreadCount > 9 ? "9+" : unreadCount}
+        </span>
+      )}
+    </button>
   );
 };
 
