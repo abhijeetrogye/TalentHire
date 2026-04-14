@@ -1,0 +1,6 @@
+flask
+flask-cors
+scikit-learn
+pandas
+PyPDF2
+requests

@@ -1,0 +1,23 @@
+============================================
+  TalentHire — Run Commands
+============================================
+
+1. START BACKEND SERVER
+   cd server
+   npm run dev
+
+2. START FRONTEND CLIENT
+   cd client
+   npm run dev
+
+3. START AI SERVICE
+   cd ai-service
+   python app.py
+
+============================================
+  Ports
+============================================
+  Backend  → http://localhost:5000
+  Frontend → http://localhost:5173
+  AI       → http://localhost:5001
+
